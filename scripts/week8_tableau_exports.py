@@ -1,8 +1,36 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Mon Oct 26 19:23:19 2026
+Week 8: Tableau Summary Exports
 
+What this script does
+---------------------
+Creates small summary tables to check the market numbers before building
+the Tableau dashboards:
+
+- Sold summaries by month, county, property type, subtype, MLS area, school
+  district, listing office, and buyer office. Each has the property count,
+  average and median close and list price, median price per sq ft, median
+  days on market, and average close-to-original-list ratio.
+- Listing summaries by listing month, county, and property subtype
+- An overall KPI table (total sales, median price, median days on market)
+Groups with fewer than 10 records are left out so small groups do not
+produce misleading medians.
+
+Note
+----
+Each table is grouped by only one column, so these tables cannot be
+filtered by city, county, zip code, and subtype together, as the required
+dashboards need. week9_tableau_detail_extracts.py creates the row-level
+files used for the dashboards. These summaries are for reference.
+
+Outputs (saved locally in tableau_exports/)
+-------------------------------------------
+- tableau_monthly_sales.csv, tableau_county_sales.csv, and the other
+  tableau_<group>.csv files
+- tableau_overall_kpis.csv
+
+Created on Mon Oct 26 19:23:19 2026
 @author: diyaapatel
 """
 
