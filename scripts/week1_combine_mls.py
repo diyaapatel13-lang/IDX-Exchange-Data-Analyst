@@ -20,11 +20,11 @@ script:
 5. Filters both datasets to PropertyType == "Residential"
 6. Saves the two combined datasets as new CSVs
 
-Row counts (from the console output of the last run)
------------------------------------------------------
-Dataset    Files   Rows after concatenation   Rows after Residential filter
-Listings   28      <fill in>                  547,162
-Sold       27      <fill in>                  397,473
+Row counts (from the last run)
+------------------------------
+Dataset    Monthly files   Rows after Residential filter
+Listings   28              547,162
+Sold       27              397,473
 
 Data coverage: listings through April 2026 and sales through March 2026,
 the latest months available on the FTP server when the data was pulled.
@@ -122,4 +122,4 @@ sold_residential.to_csv(sold_output, index=False)
 
 print("Week 1 processing complete.")
 print("Saved:", listing_output)
-print("Saved:", sold_output) sold_output)
+print("Saved:", sold_output)
