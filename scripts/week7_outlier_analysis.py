@@ -1,8 +1,43 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Mon Oct 26 18:48:41 2026
+Week 7: Outlier Detection and Data Quality
 
+What this script does
+---------------------
+Extreme values, like a $989.5M sale or a 12,430-day listing, distort
+averages and trends. This script uses the interquartile range (IQR) method
+on ClosePrice, LivingArea, and DaysOnMarket:
+
+1. Calculates Q1, Q3, and IQR = Q3 - Q1 for each field
+2. Flags values below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR
+   (<field>_iqr_outlier_flag), plus any_iqr_outlier_flag when any field
+   is flagged
+3. Saves a full dataset with every record and its flags, so nothing is
+   permanently deleted
+4. Saves a separate filtered dataset without flagged records, for analysis
+5. Compares row counts and medians before and after filtering, and saves
+   before/after histograms
+
+Results from the last run
+-------------------------
+- Upper limits: ClosePrice $2,387,500; LivingArea 3,672 sq ft;
+  DaysOnMarket 108 days. Every lower limit was negative, so only the high
+  end was flagged.
+- Records: 397,473 -> 335,376 (62,097, or 15.6%, set aside)
+- Median close price $820,000 -> $785,000; median living area
+  1,641 -> 1,568 sq ft; median days on market 19 -> 16
+- Many flagged records are real luxury homes, not errors. The filtered data
+  is used for typical-home medians and the full data for totals.
+
+Outputs
+-------
+- processed/sold_full_with_outlier_flags.csv
+- processed/sold_outliers_filtered.csv
+- outputs/week7_outlier_summary.csv, outputs/week7_before_after_comparison.csv
+- outputs/outlier_graphs/<field>_before_after.png
+
+Created on Mon Oct 26 18:48:41 2026
 @author: diyaapatel
 """
 
