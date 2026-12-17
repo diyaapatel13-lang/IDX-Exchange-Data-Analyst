@@ -1,8 +1,38 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Mon Oct 12 21:01:08 2026
+Weeks 2–3: Mortgage Rate Enrichment
 
+What this script does
+---------------------
+Mortgage rates affect what buyers can afford, so this script adds the
+national 30-year fixed mortgage rate to every sale and listing:
+
+1. Downloads the weekly MORTGAGE30US series from FRED (St. Louis Federal
+   Reserve). No API key is needed.
+2. Averages the weekly rates into monthly rates, because the MLS data is
+   analyzed by calendar month
+3. Creates a year-month key on each dataset:
+   - Sold: from CloseDate (the month the sale closed)
+   - Listings: from ListingContractDate (the month the listing started)
+4. Left-merges the monthly rate onto both datasets
+5. Validates the merge by counting records with a valid date but no rate
+
+Results from the last run
+-------------------------
+- Rates added to 547,162 listings and 397,473 sales
+- Every record with a valid date matched a monthly rate
+- From January 2024 to March 2026 the rate ranged from 6.05% (February 2026)
+  to 7.06% (May 2024)
+
+Outputs
+-------
+- outputs/monthly_mortgage_rates.csv
+- processed/listings_with_mortgage_rates.csv
+- processed/sold_with_mortgage_rates.csv
+  (the new rate column is named MonthlyMortgageRate)
+
+Created on Mon Oct 12 21:01:08 2026
 @author: diyaapatel
 """
 
