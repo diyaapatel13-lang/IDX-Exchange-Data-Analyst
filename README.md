@@ -7,9 +7,9 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 
 | Deliverable | Link |
 |---|---|
-| Tableau Public dashboards | https://public.tableau.com/app/profile/<username> |
+| Tableau Public dashboards | [public.tableau.com/app/profile/diyaa.patel](https://public.tableau.com/app/profile/diyaa.patel/vizzes) |
 | Key findings (all phases) | [FINDINGS.md](FINDINGS.md) |
-| 1-page market intelligence report | `<add link or file>` |
+| 1-page market intelligence report (Los Angeles County) | [Market_Intelligence_Report_LA.pdf](Market_Intelligence_Report_LA.pdf) |
 
 ---
 
@@ -67,13 +67,14 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 |---|---|
 | Median vs. average close price | $820,000 median vs. $1,188,768 average. Prices are right-skewed, so a small number of very expensive homes pull the average far above the typical sale. |
 | Days on market | Median of 19 days and average of 37. Half of homes went under contract within about 3 weeks, and a long tail of slow sellers raises the average. |
-| Sold above vs. below list | 43.0% above list price, 17.9% at list, 39.0% below (cleaned data) |
+| Sold above vs. below list | 43.0% above list price, 18.0% at list, 39.1% below (cleaned data) |
 | Date problems | 498 sales have a contract date before the listing date, and 58 list after they closed |
 | Highest median-price counties (100+ sales) | San Mateo ($1.70M), Santa Clara ($1.60M), Santa Cruz ($1.20M), San Francisco ($1.18M), Orange ($1.18M) |
 
 - **Extreme values to fix in later weeks:** a $0 and a $989.5M sale, a 17-million-sq-ft "home," days on market from −288 to 12,430, and a year built of 1776.
 - **Missing data:** 17 sold columns and 13 listing columns are more than 90% empty (for example TaxYear, FireplacesTotal, and the school-district fields). None are core analysis fields.
-- **Mortgage rates:** `<filled in after rerun>`
+- **Mortgage rates:** The 30-year fixed rate ranged from **6.05%** (February 2026) to **7.06%** (May 2024). Every sale and listing was matched to a monthly rate.
+- **Rates vs. the market:** Month by month, rates actually moved *with* sales (correlation +0.39) and prices (+0.33), not against them. That doesn't mean higher rates help sales. Spring 2024 had both the highest rates and the busiest selling season, while late 2025 to early 2026 had the lowest rates but fell in the slow winter months. Over this period, **seasonality drives the market more than rate changes do.**
 
 ---
 
@@ -153,9 +154,11 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 
 **Data prep:** `week9_tableau_detail_extracts.py` exports one row per sale and one row per new listing. Tableau then calculates medians and counts for any combination of city, county, zip code, and PropertySubType filters. Pre-totaled tables can't do that, because a median of medians is not the true median.
 
-**market_analysis.twbx:** monthly median close price, average days on market, average close-to-original-list ratio, new listings, closed sales, and `<your own dashboard>`
+**market_analysis.twbx** (6 dashboards): monthly median close price, average days on market, average close-to-original-list ratio, new listings, closed sales, and **median price per sq ft by property type** (my own design, comparing single-family homes, condos, and townhouses)
 
-**competitive_analysis.twbx:** top 100 listing agents and offices by sales volume and units, zip code heat maps of median close price and homes sold, and `<your own dashboard>`
+**competitive_analysis.twbx** (5 dashboards): top 100 listing agents and top 100 listing offices by sales volume and units, zip code heat maps of median close price and homes sold, and **close-to-list ratio by zip code** (my own design, showing where homes sell above asking)
+
+Every dashboard can be filtered by city, county, zip code, and property subtype. [View the dashboards on Tableau Public](https://public.tableau.com/app/profile/diyaa.patel/vizzes).
 
 ![New listings vs closed sales](figures/05_listings_vs_sales.png)
 
@@ -167,7 +170,7 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 - **Prices are flat and sales are slowing.** The median close price slipped 1.3% ($795,000 → $785,000), closed sales fell 8.3% (156,985 → 144,030), and average days on market rose from 25 to 29.
 - **The market is seasonal.** The peak monthly median was $812,000 in June 2024, and the busiest month for closings was May 2024 with 15,799 sales.
 - **Brokerage competition is spread out.** Compass leads with $24.8B in volume across 20,744 sales, but the top 10 offices hold only 24.2% of total volume among 17,326 listing offices.
-- Close-to-original-list ratio trend: `<filled in after rerun>`
+- **Homes typically sell right at their original asking price.** The close-to-original-list ratio has a median of **1.000** and an average of **0.996**. I excluded 1,364 ratios outside 0.5–1.5 from this metric because they come from placeholder list prices such as $1.
 
 ---
 
@@ -182,6 +185,7 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 | Median $/sq ft | $594 | $527 |
 | Median days on market | 16 | 16 |
 | Sold above list price | 46.3% | 43.0% |
+| Avg. close-to-original-list ratio | 0.999 | 0.996 |
 | Median price, last 12 months vs. prior | +1.2% | −1.3% |
 | Closed sales, last 12 months vs. prior | −4.6% | −8.3% |
 
@@ -200,10 +204,10 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 
 ## How to Run
 
-1. Download the monthly `CRMLSListing` and `CRMLSSold` CSVs into a local data folder. The MLS data is confidential, so it is not included in this repository.
-2. Update `BASE_DIR` at the top of each script to point to that folder.
-3. Run the scripts in week order (`week1_...` through `week11_...`). Each script uses the previous week's output.
-4. `week11_report_figures.py` creates the charts in `figures/` and the summary in `FINDINGS.md`. To report on a different area, change `FOCUS_AREA` at the top of the script.
+1. Put the CRMLS monthly CSVs in your local data folder. Data files are not stored in this repository.
+2. Set `IDX_DATA_DIR` to that folder, or edit `BASE_DIR` in each script.
+3. Run the scripts in week order. Each one reads the previous week's output.
+4. `week11_report_figures.py` regenerates `figures/` and `FINDINGS.md`. Set `FOCUS_AREA` at the top of the script to change the report market.
 
 ## Data Privacy
 
