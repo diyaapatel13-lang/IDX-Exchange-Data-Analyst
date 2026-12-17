@@ -1,8 +1,50 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Mon Oct 26 18:42:29 2026
+Week 6: Feature Engineering and Market Metrics
 
+What this script does
+---------------------
+Creates the market metrics that power the Tableau dashboards.
+
+Sold data (from sold_cleaned.csv):
+- CloseToOriginalListPriceRatio = ClosePrice / OriginalListPrice
+  (negotiation strength, including any price cuts)
+- CloseToListPriceRatio = ClosePrice / ListPrice
+- PricePerSquareFoot = ClosePrice / LivingArea (compares homes of
+  different sizes)
+- SaleYear, SaleMonth, SaleYearMonth from CloseDate (for time trends)
+- ListingToContractDays = PurchaseContractDate - ListingContractDate
+  (time from listing to accepted offer)
+- ContractToCloseDays = CloseDate - PurchaseContractDate (escrow length)
+- SchoolDistrict, filled from the high, middle, then elementary school
+  district fields
+Ratios are only calculated when the denominator is above 0, so a missing
+or $0 price does not cause a division error.
+
+Listings data (from listings_cleaned.csv):
+- ListPricePerSquareFoot, plus ListingYear, ListingMonth, ListingYearMonth
+
+Segment summaries (count, average and median price, median days on market)
+are saved by property type, subtype, county, MLS area, listing office,
+buyer office, and school district.
+
+Results from the last run (before Week 7 outlier filtering)
+-----------------------------------------------------------
+- Highest-priced counties with 1,000+ sales: San Mateo (median $1.70M),
+  Santa Clara ($1.60M), Santa Cruz ($1.20M)
+- Single-family homes: 297,243 sales, median $890,000;
+  condominiums: 65,811 sales, median $627,777
+- See FINDINGS.md for the metrics after outlier filtering
+
+Outputs
+-------
+- processed/sold_feature_engineered.csv
+- processed/listings_feature_engineered.csv
+- outputs/sold_by_<group>.csv and outputs/listings_by_<group>.csv
+- outputs/week6_sold_sample_output.csv (100-row sample of the new columns)
+
+Created on Mon Oct 26 18:42:29 2026
 @author: diyaapatel
 """
 
