@@ -1,8 +1,39 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Mon Oct 26 18:24:44 2026
+Weeks 2–3: Numeric Distribution Review and EDA Questions
 
+What this script does
+---------------------
+Explores the combined Residential sold dataset to understand how key values
+are distributed and to answer the handbook's suggested EDA questions:
+
+1. Creates percentile summaries (1st, 5th, 25th, 50th, 75th, 95th, 99th) for
+   nine fields: ClosePrice, ListPrice, OriginalListPrice, LivingArea,
+   LotSizeAcres, BedroomsTotal, BathroomsTotalInteger, DaysOnMarket, YearBuilt
+2. Counts IQR outliers in each field to plan the Week 7 outlier work
+3. Saves a histogram and boxplot for each field. The charts show only the
+   1st–99th percentile so extreme values do not flatten them; the data
+   itself is not changed.
+4. Answers the EDA questions: average vs. median close price and days on
+   market, share sold above/below/at original list price, median price by
+   county, and records whose close date is before the listing date
+
+Results from the last run
+-------------------------
+- Median close price $820,000 vs. average $1,188,768 (right-skewed prices)
+- Median days on market 19 vs. average 37
+- Extreme values found for later cleaning: a $0 and a $989.5M sale, a
+  17-million-sq-ft living area, days on market from -288 to 12,430, and a
+  year built of 1776
+
+Outputs (saved locally in outputs/)
+-----------------------------------
+- eda_numeric_percentiles.csv, eda_outlier_summary.csv
+- county_price_summary.csv, week2_key_findings.txt
+- eda_graphs/<field>_distribution.png (nine charts)
+
+Created on Mon Oct 26 18:24:44 2026
 @author: diyaapatel
 """
 
