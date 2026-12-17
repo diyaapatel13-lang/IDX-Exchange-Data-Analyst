@@ -200,10 +200,10 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 
 ## How to Run
 
-1. Put the CRMLS monthly CSVs in your local data folder. Data files are not stored in this repository.
-2. Set `IDX_DATA_DIR` to that folder, or edit `BASE_DIR` in each script.
-3. Run the scripts in week order. Each one reads the previous week's output.
-4. `week11_report_figures.py` regenerates `figures/` and `FINDINGS.md`. Set `FOCUS_AREA` at the top of the script to change the report market.
+1. Download the monthly `CRMLSListing` and `CRMLSSold` CSVs into a local data folder. The MLS data is confidential, so it is not included in this repository.
+2. Update `BASE_DIR` at the top of each script to point to that folder.
+3. Run the scripts in week order (`week1_...` through `week11_...`). Each script uses the previous week's output.
+4. `week11_report_figures.py` creates the charts in `figures/` and the summary in `FINDINGS.md`. To report on a different area, change `FOCUS_AREA` at the top of the script.
 
 ## Data Privacy
 
