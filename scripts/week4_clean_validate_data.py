@@ -1,3 +1,51 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Weeks 4–5: Data Cleaning and Preparation
+
+What this script does
+---------------------
+Raw MLS data has formatting problems and impossible values. This script
+prepares both the listings and sold datasets for analysis. It flags
+problems instead of deleting records, so the original data can always be
+reviewed. For each dataset it:
+
+1. Removes blank "Unnamed" export columns and duplicated column names
+2. Converts date fields (CloseDate, PurchaseContractDate,
+   ListingContractDate, ContractStatusChangeDate, and others) to datetime
+3. Converts price, size, room-count, and coordinate fields to numbers
+4. Flags invalid values: prices or living area of 0 or less, negative lot
+   size, bedrooms, bathrooms, or days on market, and impossible years built
+5. Flags timelines out of order. The expected order is listing date, then
+   purchase contract date, then close date:
+   - listing_after_close_flag, purchase_after_close_flag,
+     purchase_before_listing_flag, negative_timeline_flag (any of these)
+6. Flags geographic problems: missing coordinates, coordinates of 0,
+   positive longitudes (California should be negative), points outside
+   California, and missing city/county/state/zip
+7. Flags listing IDs that appear more than once
+8. Saves missing-value, data-type, and validation summaries
+
+Results from the last run (sold dataset, 397,473 records, none removed)
+-----------------------------------------------------------------------
+- Missing coordinates: 3,970 (1.0%), the most common issue
+- Duplicate listing IDs: 664
+- Out-of-order timelines: 498
+- Living area of 0 or less: 144; negative days on market: 47
+- Close price of 0 or less: 1
+- Listings: 80,247 (about 15%) are missing coordinates. Zip code and city
+  are nearly complete, so zip-level analysis is not affected.
+
+Outputs
+-------
+- processed/listings_cleaned.csv, processed/sold_cleaned.csv
+- outputs/<dataset>_missing_values.csv
+- outputs/<dataset>_datatype_confirmation.csv
+- outputs/<dataset>_validation_summary.csv
+
+@author: diyaapatel
+"""
+
 from pathlib import Path
 import gc
 import pandas as pd
