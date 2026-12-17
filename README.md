@@ -1,84 +1,210 @@
-# IDX-Exchange-Data-Analyst
+# IDX Exchange – Data Analyst Internship
 
-This repository contains Python scripts developed during the IDX Exchange Data Analyst Internship.
+An end-to-end real estate analytics pipeline built on CRMLS (California Regional MLS) listing and sold data. The pipeline combines monthly files, cleans and validates them, adds mortgage rates, engineers market metrics, handles outliers, and feeds Tableau dashboards and a market intelligence report.
 
-## Project Objectives
+**Tools:** Python (pandas, matplotlib), Tableau Desktop Public Edition, FRED API
+**Data:** Monthly CRMLS listing and sold CSVs (CoreLogic Trestle API). Sales cover January 2024 to March 2026 and listings cover January 2024 to April 2026, the latest months on the FTP server when the data was pulled.
 
-- Combine monthly CRMLS listing and sold datasets.
-- Validate and explore residential real estate data.
-- Enrich MLS data with monthly mortgage rates.
-- Clean and prepare the datasets for analysis.
-- Develop Tableau visualizations and dashboards.
+| Deliverable | Link |
+|---|---|
+| Tableau Public dashboards | https://public.tableau.com/app/profile/<username> |
+| Key findings (all phases) | [FINDINGS.md](FINDINGS.md) |
+| 1-page market intelligence report | `<add link or file>` |
 
-## Repository Structure
+---
 
-- `scripts/` – Python scripts for data aggregation, validation, enrichment, and cleaning.
-- `data/` – Local data files excluded from GitHub.
-- `outputs/` – Local analytical outputs excluded from GitHub.
+## Pipeline
 
-## Progress Through Week 4
+| Week | Script | Output |
+|---|---|---|
+| 1 | `week1_combine_mls.py` | Combined, Residential-only listing and sold datasets |
+| 2–3 | `week2_data_exploration.py`, `week2_eda_visualizations.py` | Structure, missing-value, and distribution reports |
+| 2–3 | `week3_merge_mortgage_rates.py` | Datasets enriched with monthly 30-year mortgage rates |
+| 4–5 | `week4_clean_validate_data.py` | Cleaned datasets with validation flags |
+| 6 | `week6_feature_engineering.py` | Market metrics and segment summaries |
+| 7 | `week7_outlier_analysis.py` | Flagged dataset and IQR-filtered analysis dataset |
+| 8–10 | `week8_tableau_exports.py`, `week9_tableau_detail_extracts.py` | Tableau data sources |
+| 11–12 | `week11_report_figures.py` | Charts in `figures/` and `FINDINGS.md` |
 
-### Week 1: Data Preparation
-- Downloaded 28 CRMLS listing files and 27 sold files.
-- Combined the monthly files into separate listing and sold datasets.
-- Filtered both datasets to residential properties only.
-- The FTP server contained listing data through April 2026 and sold data through March 2026.
+---
 
-### Week 2: Exploratory Data Analysis
-- Examined dataset dimensions, data types, missing values, and property types.
-- Identified columns with more than 90% missing data.
-- Generated descriptive statistics for closing price, living area, and days on market.
+## Week 0–1: Data Pipeline and Aggregation
 
-### Week 3: Mortgage-Rate Integration
-- Downloaded the FRED MORTGAGE30US mortgage-rate series.
-- Calculated monthly average mortgage rates.
-- Added rates to 547,162 listing records and 397,473 sold records.
-- Confirmed that no valid dates were missing a mortgage-rate match.
+**What I did**
+- Downloaded 28 monthly listing files and 27 sold files from the IDX Exchange FTP server. Listings run through April 2026 and sales through March 2026.
+- Combined the monthly files into one listings dataset and one sold dataset.
+- Filtered both to `PropertyType == "Residential"` and logged row counts before and after each step.
+- Reviewed the Trestle Property metadata to learn field definitions and data types.
 
-### Week 4: Data Cleaning and Validation
-- Standardized date and numeric fields.
-- Flagged invalid prices, living areas, days on market, and coordinates.
-- Created timeline, geographic, and duplicate-identifier validation flags.
-- Saved cleaned datasets and validation summaries locally.
+**Results**
 
-## Additional Progress Through Week 7
+| Dataset | Residential records |
+|---|---:|
+| Sold | 397,473 |
+| Listings | 547,162 |
 
-### Week 2: Exploratory Data Analysis and Visualizations
+**What I learned:** Each file is a monthly snapshot, so the same listing can show up in more than one month. Duplicates have to be handled before counting listings or sales.
 
-- Generated percentile summaries for nine major numeric variables.
-- Created nine combined histogram and boxplot visualizations.
-- Evaluated ClosePrice, ListPrice, OriginalListPrice, LivingArea, LotSizeAcres, BedroomsTotal, BathroomsTotalInteger, DaysOnMarket, and YearBuilt.
-- Calculated IQR outlier counts and percentages.
-- Analyzed average and median sale prices, days on market, sale-to-list-price performance, county-level prices, and inconsistent transaction dates.
+---
 
-### Weeks 4–5: Cleaning and Validation
+## Weeks 2–3: Exploratory Data Analysis and Mortgage Rates
 
-- Converted required date and numeric fields to consistent data types.
-- Reviewed missing values and removed redundant export columns.
-- Created validation flags for invalid prices, living area, lot size, bedrooms, bathrooms, days on market, and year built.
-- Validated listing, purchase-contract, and closing-date timelines.
-- Checked for missing, zero, positive, and geographically implausible coordinates.
-- Identified missing geographic fields and duplicate listing identifiers.
-- Preserved the original row counts while documenting questionable records with validation flags.
+**What I did**
+- Reviewed dimensions, data types, and missing values, and flagged columns that are more than 90% null.
+- Created histograms, boxplots, and percentile summaries for nine numeric fields: ClosePrice, ListPrice, OriginalListPrice, LivingArea, LotSizeAcres, Bedrooms, Bathrooms, DaysOnMarket, and YearBuilt.
+- Fetched the FRED `MORTGAGE30US` series, averaged the weekly rates by month, and joined them to sold records (by `CloseDate` month) and listings (by `ListingContractDate` month). That added rates to 547,162 listings and 397,473 sales, and every record with a valid date got a rate.
 
-### Week 6: Feature Engineering
+![ClosePrice distribution](figures/eda_graphs/ClosePrice_distribution.png)
+![LivingArea distribution](figures/eda_graphs/LivingArea_distribution.png)
 
-- Calculated close-to-list and close-to-original-list-price ratios.
-- Calculated price and list price per square foot.
-- Created year, month, and year-month transaction fields.
-- Calculated listing-to-contract and contract-to-close timelines.
-- Combined available school-district fields.
-- Created grouped summaries by property type, property subtype, county, MLS area, listing office, buyer office, and school district.
+![Days on market distribution](figures/01_dom_distribution.png)
 
-### Week 7: Outlier Analysis
+![Median price vs mortgage rate](figures/02_price_vs_mortgage_rate.png)
 
-- Applied the interquartile range method to ClosePrice, LivingArea, and DaysOnMarket.
-- Created individual and combined outlier flags.
-- Preserved a complete dataset containing all records and outlier flags.
-- Created a separate filtered dataset for analytical comparisons.
-- Compared row counts and median values before and after filtering.
-- Generated three before-and-after distribution visualizations.
+**What I found**
+
+| Question | Answer |
+|---|---|
+| Median vs. average close price | $820,000 median vs. $1,188,768 average. Prices are right-skewed, so a small number of very expensive homes pull the average far above the typical sale. |
+| Days on market | Median of 19 days and average of 37. Half of homes went under contract within about 3 weeks, and a long tail of slow sellers raises the average. |
+| Sold above vs. below list | 43.0% above list price, 17.9% at list, 39.0% below (cleaned data) |
+| Date problems | 498 sales have a contract date before the listing date, and 58 list after they closed |
+| Highest median-price counties (100+ sales) | San Mateo ($1.70M), Santa Clara ($1.60M), Santa Cruz ($1.20M), San Francisco ($1.18M), Orange ($1.18M) |
+
+- **Extreme values to fix in later weeks:** a $0 and a $989.5M sale, a 17-million-sq-ft "home," days on market from −288 to 12,430, and a year built of 1776.
+- **Missing data:** 17 sold columns and 13 listing columns are more than 90% empty (for example TaxYear, FireplacesTotal, and the school-district fields). None are core analysis fields.
+- **Mortgage rates:** `<filled in after rerun>`
+
+---
+
+## Weeks 4–5: Data Cleaning and Validation
+
+**What I did**
+- Converted date fields (CloseDate, PurchaseContractDate, ListingContractDate, ContractStatusChangeDate) and numeric fields to the correct types.
+- Flagged invalid values: ClosePrice ≤ 0, LivingArea ≤ 0, DaysOnMarket < 0, and negative bedroom or bathroom counts.
+- Checked that dates are in order (listing, then purchase contract, then close) with `listing_after_close_flag`, `purchase_after_close_flag`, and `negative_timeline_flag`.
+- Checked coordinates for missing values, zero values, positive longitudes, and points outside California.
+- **Flagged records instead of deleting them**, so the raw data stays available for review.
+
+![Data quality flags](figures/03_data_quality_flags.png)
+
+**What I found**
+- Overall data quality is high. Of 397,473 sales, about 1% have any issue, and the most common one is missing coordinates (3,970 sales).
+- Listings are much more likely to lack coordinates: 80,247 listings (about 15%) are missing them. Zip code and city are nearly complete, so zip-level maps are not affected.
+- 498 sales have an out-of-order timeline and 664 share a listing ID with another record. These are flagged and kept, because some may be real cases such as relisted homes or deals recorded after the fact.
+- Only 1 sale has a ClosePrice of $0 or less, and 144 have a living area of 0 or less.
+
+---
+
+## Week 6: Feature Engineering and Market Metrics
+
+**What I did**
+
+| Metric | Formula |
+|---|---|
+| Close-to-original-list ratio | ClosePrice / OriginalListPrice |
+| Price per sq ft | ClosePrice / LivingArea |
+| Year, Month, YearMonth | from CloseDate |
+| Listing-to-contract days | PurchaseContractDate − ListingContractDate |
+| Contract-to-close days | CloseDate − PurchaseContractDate |
+
+- Added school districts and created summaries by property type, subtype, county, MLS area, listing office, and buyer office.
+
+![Median price by county](figures/04_median_price_by_county.png)
+
+**What I found** (after outlier filtering)
+- Median price per sq ft is **$527**. A typical home takes **22 days** to go from listing to accepted offer and **29 days** in escrow.
+- Price varies widely by county: among counties with 500+ sales, the median ranges from **$1,375,000** in Santa Clara to **$308,500** in Lake County.
+
+| Property subtype | Sales | Median price | Median $/sq ft | Median DOM |
+|---|---:|---:|---:|---:|
+| Single-family | 245,129 | $840,000 | $515 | 15 |
+| Condominium | 59,153 | $625,000 | $567 | 20 |
+| Townhouse | 21,936 | $800,000 | $563 | 15 |
+| Manufactured on land | 4,270 | $330,000 | $229 | 21 |
+
+- Single-family homes make up about 73% of sales. Condos are cheaper overall but cost more **per square foot** than single-family homes, and they take longer to sell (20 vs. 15 days). That is why the analysis should filter by subtype instead of mixing them.
+
+---
+
+## Week 7: Outlier Detection
+
+**What I did**
+- Applied the IQR method (1.5 × IQR) to ClosePrice, LivingArea, and DaysOnMarket.
+- Added a flag column for each field plus `any_iqr_outlier_flag`, then saved two files: a full dataset with flags and a filtered dataset for analysis.
+- Compared row counts and medians before and after filtering.
+
+**What I found**
+
+| | Before | After | Change |
+|---|---:|---:|---:|
+| Records | 397,473 | 335,376 | −62,097 (15.6%) |
+| Median close price | $820,000 | $785,000 | −4.3% |
+| Median living area | 1,641 sq ft | 1,568 sq ft | −4.4% |
+| Median days on market | 19 | 16 | −15.8% |
+
+- The IQR upper limits were $2,387,500 for price, 3,672 sq ft for size, and 108 days on market. The lower limits were all negative, so only the high end was flagged.
+- These limits flag many **real** luxury homes, not just errors. Before filtering, San Mateo had the highest county median ($1.70M); after filtering, Santa Clara does. That is likely because a large share of San Mateo sales are above the $2.39M cutoff (its average sale was $2.2M).
+- So I use the **filtered** data for typical-home medians and keep the **full flagged** data for totals like sales counts and dollar volume.
+
+---
+
+## Weeks 8–10: Tableau Dashboards
+
+**Data prep:** `week9_tableau_detail_extracts.py` exports one row per sale and one row per new listing. Tableau then calculates medians and counts for any combination of city, county, zip code, and PropertySubType filters. Pre-totaled tables can't do that, because a median of medians is not the true median.
+
+**market_analysis.twbx:** monthly median close price, average days on market, average close-to-original-list ratio, new listings, closed sales, and `<your own dashboard>`
+
+**competitive_analysis.twbx:** top 100 listing agents and offices by sales volume and units, zip code heat maps of median close price and homes sold, and `<your own dashboard>`
+
+![New listings vs closed sales](figures/05_listings_vs_sales.png)
+
+![DOM and price ratio trends](figures/06_dom_and_ratio_trends.png)
+
+![Top listing offices](figures/07_top_listing_offices.png)
+
+**What I found** (April 2025–March 2026 vs. April 2024–March 2025)
+- **Prices are flat and sales are slowing.** The median close price slipped 1.3% ($795,000 → $785,000), closed sales fell 8.3% (156,985 → 144,030), and average days on market rose from 25 to 29.
+- **The market is seasonal.** The peak monthly median was $812,000 in June 2024, and the busiest month for closings was May 2024 with 15,799 sales.
+- **Brokerage competition is spread out.** Compass leads with $24.8B in volume across 20,744 sales, but the top 10 offices hold only 24.2% of total volume among 17,326 listing offices.
+- Close-to-original-list ratio trend: `<filled in after rerun>`
+
+---
+
+## Weeks 11–12: Market Intelligence Report
+
+**Focus market:** Los Angeles County
+
+| Metric | Los Angeles | All CRMLS |
+|---|---:|---:|
+| Closed sales | 82,797 | 335,374 |
+| Median close price | $855,000 | $785,000 |
+| Median $/sq ft | $594 | $527 |
+| Median days on market | 16 | 16 |
+| Sold above list price | 46.3% | 43.0% |
+| Median price, last 12 months vs. prior | +1.2% | −1.3% |
+| Closed sales, last 12 months vs. prior | −4.6% | −8.3% |
+
+**Top listing offices in LA County by volume:** Compass ($6.69B, 5,468 sales), Coldwell Banker Realty ($3.68B, 3,273), Berkshire Hathaway HomeServices California Properties ($1.65B, 1,497), Equity Union ($1.53B, 1,469), Rodeo Realty ($1.35B, 1,249)
+
+![Focus market snapshot](figures/08_focus_market_snapshot.png)
+
+**Key takeaways**
+1. **LA is holding up better than the region.** Its median price rose 1.2% while CRMLS overall fell 1.3%, and its sales dropped about half as much (−4.6% vs. −8.3%).
+2. **LA is more competitive than average.** 46.3% of homes sold above asking, vs. 43.0% across CRMLS, at the same 16-day median time on market.
+3. **LA is a premium market.** The typical sale is $70,000 above the CRMLS median and costs $67 more per square foot.
+4. **One brokerage dominates LA listings.** Compass's listing volume ($6.69B) is about 1.8 times that of the next office, Coldwell Banker Realty.
+5. **Volume is cooling across the board.** Fewer closings and longer days on market region-wide suggest buyers are pulling back, even though prices have held steady.
+
+---
+
+## How to Run
+
+1. Put the CRMLS monthly CSVs in your local data folder. Data files are not stored in this repository.
+2. Set `IDX_DATA_DIR` to that folder, or edit `BASE_DIR` in each script.
+3. Run the scripts in week order. Each one reads the previous week's output.
+4. `week11_report_figures.py` regenerates `figures/` and `FINDINGS.md`. Set `FOCUS_AREA` at the top of the script to change the report market.
 
 ## Data Privacy
 
-CSV files, raw MLS data, processed datasets, and login credentials are not included in this public repository.
+The MLS data is confidential. This repository holds code, aggregate charts, and summary statistics only. No CSV files, raw records, or credentials are included.
