@@ -4,3 +4,17 @@ outputs/
 .env
 __pycache__/
 .ipynb_checkpoints/
+
+# Mac system files
+.DS_Store
+
+# Tableau files that contain packaged MLS data
+*.twbx
+*.hyper
+*.tde
+
+# Other data formats
+*.xlsx
+*.parquet
+*.zip
+tableau_exports/
