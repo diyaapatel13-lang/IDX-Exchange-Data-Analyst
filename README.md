@@ -9,7 +9,7 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 |---|---|
 | Tableau Public dashboards | [public.tableau.com/app/profile/diyaa.patel](https://public.tableau.com/app/profile/diyaa.patel/vizzes) |
 | Key findings (all phases) | [FINDINGS.md](FINDINGS.md) |
-| 1-page market intelligence report (Los Angeles County) | [Market_Intelligence_Report_LA.pdf](Market_Intelligence_Report_LA.pdf) |
+| 1-page market intelligence report (Los Angeles County) | [Market_Intelligence_Report_LA.pdf](Market Intelligence Report - Diyaa Patel.pdf) |
 
 ---
 
