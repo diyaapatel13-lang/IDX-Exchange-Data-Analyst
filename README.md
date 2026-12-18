@@ -9,7 +9,7 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 |---|---|
 | Tableau Public dashboards | [public.tableau.com/app/profile/diyaa.patel](https://public.tableau.com/app/profile/diyaa.patel/vizzes) |
 | Key findings (all phases) | [FINDINGS.md](FINDINGS.md) |
-| 1-page market intelligence report (Los Angeles County) | [(Market Intelligence Report - Diyaa Patel.pdf) ](https://github.com/diyaapatel13-lang/IDX-Exchange-Data-Analyst/blob/2f4a16c340ee209eef9dbf8c0024a499560dabd3/Market%20Intelligence%20Report%20-%20Diyaa%20Patel.pdf)|
+| 1-page market intelligence report (Los Angeles County) | [Market Intelligence Report - Diyaa Patel.pdf](<Market Intelligence Report - Diyaa Patel.pdf>) |
 
 ---
 
@@ -176,29 +176,31 @@ Every dashboard can be filtered by city, county, zip code, and property subtype.
 
 ## Weeks 11–12: Market Intelligence Report
 
-**Focus market:** Los Angeles County
+**Focus market:** Los Angeles County. Full report: [Market Intelligence Report - Diyaa Patel.pdf](<Market Intelligence Report - Diyaa Patel.pdf>). Figures from `week12_report_numbers.py`, matching the Tableau dashboards.
 
 | Metric | Los Angeles | All CRMLS |
 |---|---:|---:|
-| Closed sales | 82,797 | 335,374 |
+| Closed sales | 82,691 | 335,098 |
 | Median close price | $855,000 | $785,000 |
+| Median price, latest 12 months vs. prior | +1.2% | −1.3% |
 | Median $/sq ft | $594 | $527 |
-| Median days on market | 16 | 16 |
-| Sold above list price | 46.3% | 43.0% |
-| Avg. close-to-original-list ratio | 0.999 | 0.996 |
-| Median price, last 12 months vs. prior | +1.2% | −1.3% |
-| Closed sales, last 12 months vs. prior | −4.6% | −8.3% |
+| Avg. sold-to-list ratio | 100.8% | 100.6% |
+| Sold above list price | 46.3% | 42.9% |
+| New listings, latest 12 months vs. prior | −18.8% | −19.3% |
+| Homes sold, latest 12 months vs. prior | −4.4% | −8.2% |
+| Transaction volume, latest 12 months vs. prior | −3.5% | −9.6% |
 
-**Top listing offices in LA County by volume:** Compass ($6.69B, 5,468 sales), Coldwell Banker Realty ($3.68B, 3,273), Berkshire Hathaway HomeServices California Properties ($1.65B, 1,497), Equity Union ($1.53B, 1,469), Rodeo Realty ($1.35B, 1,249)
+**Top listing agents in LA County by volume:** Stephanie Vitacco ($231.2M, 217 sales), Tracy B Do ($220.5M, 172), Cesi Pagano ($213.3M, 234), Stephanie Younger ($212.6M, 153), Neal Weichel ($157.5M, 164)
+
+**Top listing offices in LA County by volume:** Compass ($7.82B, 6,415 sales), Coldwell Banker Realty ($3.71B, 3,301), Berkshire Hathaway HomeServices California Properties ($1.66B, 1,508), Equity Union ($1.53B, 1,469), Rodeo Realty ($1.35B, 1,248)
 
 ![Focus market snapshot](figures/08_focus_market_snapshot.png)
 
 **Key takeaways**
-1. **LA is holding up better than the region.** Its median price rose 1.2% while CRMLS overall fell 1.3%, and its sales dropped about half as much (−4.6% vs. −8.3%).
-2. **LA is more competitive than average.** 46.3% of homes sold above asking, vs. 43.0% across CRMLS, at the same 16-day median time on market.
-3. **LA is a premium market.** The typical sale is $70,000 above the CRMLS median and costs $67 more per square foot.
-4. **One brokerage dominates LA listings.** Compass's listing volume ($6.69B) is about 1.8 times that of the next office, Coldwell Banker Realty.
-5. **Volume is cooling across the board.** Fewer closings and longer days on market region-wide suggest buyers are pulling back, even though prices have held steady.
+1. **LA is outperforming the region.** Its median price rose 1.2% while CRMLS fell 1.3%, and dollar volume fell only 3.5% vs. 9.6%.
+2. **Shrinking supply is supporting prices.** New listings fell 18.8% while sales fell 4.4%, lifting sales per 100 new listings from 58 to 69.
+3. **Competition is cooling, but sellers still lead.** The sold-to-list ratio slipped from 101.2% to 100.3%, yet 46.3% of homes still sell above asking.
+4. **Brokerage share is concentrated at the top; agent share is not.** Compass holds 9.8% of LA volume, while the top agent holds 0.3%.
 
 ---
 
