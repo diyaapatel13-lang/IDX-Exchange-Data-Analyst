@@ -160,6 +160,36 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 
 Every dashboard can be filtered by city, county, zip code, and property subtype. [View the dashboards on Tableau Public](https://public.tableau.com/app/profile/diyaa.patel/vizzes).
 
+### Dashboard screenshots (filtered to Los Angeles County)
+
+**market_analysis.twbx**
+
+| Monthly median close price | Average days on market |
+|---|---|
+| ![Median close price](figures/tableau/01_median_close_price.png) | ![Average days on market](figures/tableau/02_avg_days_on_market.png) |
+| **Close-to-original-list ratio** | **Median price per sq ft by property type** (my design) |
+| ![Close-to-list ratio](figures/tableau/03_close_to_list_ratio.png) | ![Price per sq ft by property type](figures/tableau/06_price_per_sqft_by_type.png) |
+| **New listings** | **Closed sales** |
+| ![New listings](figures/tableau/04_new_listings.png) | ![Closed sales](figures/tableau/05_closed_sales.png) |
+
+**competitive_analysis.twbx**
+
+**Top 100 listing agents** (volume and units)
+
+![Top listing agents](figures/tableau/07_top_agents.png)
+
+**Top 100 listing offices** (volume and units)
+
+![Top listing offices](figures/tableau/08_top_offices.png)
+
+| Median close price by zip | Homes sold by zip | Close-to-list ratio by zip (my design) |
+|---|---|---|
+| ![Median price map](figures/tableau/09_map_median_price.png) | ![Homes sold map](figures/tableau/10_map_homes_sold.png) | ![Close-to-list ratio map](figures/tableau/11_map_close_to_list.png) |
+
+On the close-to-list map, blue zip codes sell above asking and red zip codes sell below.
+
+### Python charts (all of CRMLS)
+
 ![New listings vs closed sales](figures/05_listings_vs_sales.png)
 
 ![DOM and price ratio trends](figures/06_dom_and_ratio_trends.png)
