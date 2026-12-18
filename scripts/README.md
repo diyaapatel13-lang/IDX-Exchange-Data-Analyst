@@ -13,4 +13,4 @@ Scripts for the IDX Exchange Data Analyst Internship, listed in the order they r
 | `week7_outlier_analysis.py` | 7 | Applies the IQR method to ClosePrice, LivingArea, and DaysOnMarket; adds outlier flags; saves a full flagged dataset and a filtered dataset; and compares medians before and after. |
 | `week8_tableau_exports.py` | 8 | Creates summary tables (by month, county, and subtype) and overall KPIs for quick reference in Tableau. |
 | `week9_tableau_detail_extracts.py` | 8–10 | Exports one row per sale and per new listing so Tableau dashboards can be filtered by city, county, zip code, and property subtype at the same time. |
-| `week11_report_figures.py` | 11–12 | Creates the charts in `figures/` and the `FINDINGS.md` summary, including the focus-market analysis for the market intelligence report. |
+| `week12_report_numbers.py` | 11–12 | Prints every figure the market report needs for the focus area and all of CRMLS: median price, days on market, price per sq ft, sold-to-list ratio, new listings vs. homes sold, transaction volume, and the top 5 listing agents and offices by volume and units. |
