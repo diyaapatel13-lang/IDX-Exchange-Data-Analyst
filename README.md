@@ -24,7 +24,7 @@ An end-to-end real estate analytics pipeline built on CRMLS (California Regional
 | 6 | `week6_feature_engineering.py` | Market metrics and segment summaries |
 | 7 | `week7_outlier_analysis.py` | Flagged dataset and IQR-filtered analysis dataset |
 | 8–10 | `week8_tableau_exports.py`, `week9_tableau_detail_extracts.py` | Tableau data sources |
-| 11–12 | `week11_report_figures.py` | Charts in `figures/` and `FINDINGS.md` |
+| 11–12 | `week12_report_numbers.py` | Figures for the 1-page market intelligence report |
 
 ---
 
